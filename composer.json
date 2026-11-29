@@ -1,38 +1,39 @@
 {
-    "name": "sunnysideup/ecommerce_quick_coupons",
-    "type": "silverstripe-vendormodule",
-    "description": "Allows coupons for particular products to be added quickly!",
-    "keywords": [
-        "Silverstripe-CMS",
-        "CMS",
-        "Silverstripe",
-        "ecommerce",
-        "e-commerce",
-        "xml",
-        "shop",
-        "feed"
-    ],
-    "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Shane Watters",
-            "email": "shane@sunnysideup.co.nz",
-            "role": "lead developer"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "silverstripe/framework": "^6",
-        "sunnysideup/ecommerce": "^33.0",
-        "silverstripe/recipe-cms": "^6.0",
-        "sunnysideup/ecommerce_discount_coupon": "dev-main"
-    },
-    "extra": [],
-    "prefer-stable": true,
-    "minimum-stability": "dev",
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\EcommerceQuickCoupons\\": "src/"
-        }
+  "name": "sunnysideup/ecommerce_quick_coupons",
+  "type": "silverstripe-vendormodule",
+  "description": "Allows coupons for particular products to be added quickly!",
+  "keywords": [
+    "Silverstripe-CMS",
+    "CMS",
+    "Silverstripe",
+    "ecommerce",
+    "e-commerce",
+    "xml",
+    "shop",
+    "feed"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Shane Watters",
+      "email": "shane@sunnysideup.co.nz",
+      "role": "lead developer"
     }
+  ],
+  "require": {
+    "silverstripe/framework": "^6.3.10",
+    "silverstripe/recipe-cms": "^6.0",
+    "sunnysideup/ecommerce_discount_coupon": "dev-main"
+  },
+  "extra": {},
+  "prefer-stable": true,
+  "minimum-stability": "dev",
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\EcommerceQuickCoupons\\": "src/"
+    }
+  },
+  "suggest": {
+    "sunnysideup/ecommerce": "Moved to \"suggest\" by the upgrader because composer could not resolve it (it can not be installed together with the other requirements). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/ecommerce:dev-main"
+  }
 }
