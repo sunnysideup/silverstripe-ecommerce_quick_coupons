@@ -22,7 +22,6 @@
   ],
   "require": {
     "silverstripe/framework": "^6.3.10",
-    "sunnysideup/ecommerce": "dev-main",
     "silverstripe/recipe-cms": "^6.0",
     "sunnysideup/ecommerce_discount_coupon": "dev-main"
   },
@@ -33,5 +32,8 @@
     "psr-4": {
       "Sunnysideup\\EcommerceQuickCoupons\\": "src/"
     }
+  },
+  "suggest": {
+    "sunnysideup/ecommerce": "Moved to \"suggest\" by the upgrader because composer could not resolve it (it can not be installed together with the other requirements). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/ecommerce:dev-main"
   }
 }
