@@ -2,9 +2,6 @@
 
 namespace Sunnysideup\EcommerceQuickCoupons\Model;
 
-use SilverStripe\Control\Director;
-use SilverStripe\Core\Config\Config;
-
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Member;
@@ -47,11 +44,6 @@ class QuickCouponOption extends DiscountCouponOption implements PermissionProvid
         'NumberOfTimesCouponCanBeUsed' => 1,
     ];
 
-
-    /**
-     *  @var string
-     */
-    private static $manager_email = '';
 
     /**
      * standard SS method.
@@ -139,20 +131,14 @@ class QuickCouponOption extends DiscountCouponOption implements PermissionProvid
 
     public static function permission_provider_factory_runner(): Group
     {
-        $email = Config::inst()->get(QuickCouponOption::class, 'manager_email');
-        $email = $email ?: self::get_default_email();
-
         return PermissionProviderFactory::inst()
             ->setParentGroup(EcommerceRole::get_category())
-            ->setEmail($email)
-            ->setFirstName('Coupon')
-            ->setSurname('Manager')
             ->setGroupName('Coupon Managers')
             ->setCode('couponmanagers')
             ->setPermissionCode('CMS_ACCESS_QUICK_COUPONS')
             ->setRoleTitle('Coupon Manager Privileges')
             ->setPermissionArray(['CMS_ACCESS_QuickCouponAdmin'])
-            ->CreateGroupAndMember()
+            ->CreateGroup()
         ;
     }
 
@@ -173,22 +159,9 @@ class QuickCouponOption extends DiscountCouponOption implements PermissionProvid
         parent::onBeforeWrite();
         if (! $this->CreatedByID) {
             $currentMember = Security::getCurrentUser();
-            $this->CreatedByID = $currentMember->ID;
+            if ($currentMember) {
+                $this->CreatedByID = $currentMember->ID;
+            }
         }
-    }
-
-    /**
-     * Returns and email address based on the current domain of this website.
-     *
-     * @return string
-     */
-    private static function get_default_email()
-    {
-        $baseURL = Director::absoluteBaseURL();
-        $baseURL = str_replace('https://', '', (string) $baseURL);
-        $baseURL = str_replace('http://', '', (string) $baseURL);
-        $baseURL = trim((string) $baseURL, '/');
-
-        return 'coupons@' . $baseURL;
     }
 }
