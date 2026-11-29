@@ -101,6 +101,9 @@ class GridFieldCreateCouponFromInternalItemIDButton implements GridField_HTMLPro
     public function handleAction(GridField $gridField, $actionName, $arguments, $data)
     {
         if ('createcoupon' === $actionName && (isset($data['InternalItemID']) && $data['InternalItemID'])) {
+            if (! QuickCouponOption::singleton()->canCreate()) {
+                return;
+            }
             $product = Product::get()->filter(['InternalItemID' => $data['InternalItemID']])->first();
             if ($product) {
                 $validLength = Config::inst()->get(QuickCouponOption::class, 'default_valid_length_in_days');
