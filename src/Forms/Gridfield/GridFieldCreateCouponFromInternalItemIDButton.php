@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceQuickCoupons\Forms\Gridfield;
 
+use SilverStripe\Model\ArrayData;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
@@ -9,7 +10,6 @@ use SilverStripe\Forms\GridField\GridField_ActionProvider;
 use SilverStripe\Forms\GridField\GridField_FormAction;
 use SilverStripe\Forms\GridField\GridField_HTMLProvider;
 use SilverStripe\Forms\TextField;
-use SilverStripe\View\ArrayData;
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\EcommerceQuickCoupons\Model\QuickCouponOption;
 
@@ -32,16 +32,10 @@ class GridFieldCreateCouponFromInternalItemIDButton implements GridField_HTMLPro
     protected $title = 'Create with Product';
 
     /**
-     * @return string
-     */
-    protected $targetFragment;
-
-    /**
      * @param string $targetFragment
      */
-    public function __construct($targetFragment = 'before')
+    public function __construct(protected $targetFragment = 'before')
     {
-        $this->targetFragment = $targetFragment;
     }
 
     /**
